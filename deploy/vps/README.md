@@ -139,13 +139,16 @@ and `WHATSAPP_CANARY_ENABLED=false`, `$C up -d app`, then confirm the outbox has
 - WhatsApp has moved most contacts to LID addressing. Evolution v2.3.2 (Baileys 6.7.19) and the
   official v2.3.7 image (Baileys 7.0.0-rc.9) left API messages as "Aguardando mensagem" on the
   recipient's phone. Both Baileys versions are also affected by the critical advisory
-  GHSA-qvv5-jq5g-4cgg (fixed in 7.0.0-rc12). The VPS runs `local/evolution-api:2.3.7-baileys-rc14`,
-  built from tag `2.3.7` (commit `cd800f29`) with only the `baileys` dependency pinned to `7.0.0-rc14`
-  (`/opt/build/evolution-2.3.7-rc14`). No official stable image ships rc12+ yet.
-- Images and recipes are preserved in `/root/backups/evolution-images/` (`docker save` archives, the
-  `package.json`/lockfile patch, the base commit, the pinned Node base digest, `SHA256SUMS`); restore with
-  `docker load < <file>.image.tar.gz`. The daily host prune removes unused images older than 24 h, so the
-  archives, not the local tags, are the rollback source.
+  GHSA-qvv5-jq5g-4cgg (fixed in 7.0.0-rc12). The first fix, `local/evolution-api:2.3.7-baileys-rc14`
+  (tag `2.3.7`, commit `cd800f29`, only `baileys` pinned to `7.0.0-rc14`), is superseded by the
+  `…-sec1-statusack` image below. No official stable image ships rc12+ yet.
+- The recipe of the running image is versioned in this repository: `deploy/evolution/statusack/` (patch
+  against `cd800f29`, the build-time Baileys patch, its isolated test, checksums and rebuild steps).
+- Images are preserved in `/root/backups/evolution-images/` (`docker save` archives, `SHA256SUMS`) and,
+  for the running and rollback images, on the operator workstation; restore with
+  `docker load < <file>.image.tar.gz`. The daily host prune removes images no container references, so
+  two never-started pin containers keep them: `docker ps -a --filter label=mi7anda.purpose=rollback-image-pin`
+  (`mi7anda-pin-evolution-sec1-statusack`, `mi7anda-pin-evolution-sec1`). Never start them.
 - **Running since 2026-11-18 19:05 UTC:** `local/evolution-api:2.3.7-baileys-rc14-sec1-statusack`
   (sha256:49a05283). On top of rc14 it adds npm `overrides` `proxy-addr@2.0.8` and `fast-xml-parser@5.12.1`
   (both critical advisories closed; `npm audit --omit=dev`: 0 critical) and a build-time patch,

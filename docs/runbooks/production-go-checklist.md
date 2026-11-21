@@ -46,7 +46,8 @@ Generate new secrets on the VPS; never copy homologation values.
 
 Shell variables: `P=alfa-cabelos-production`, `C="docker compose -p $P --env-file deploy.env"`, run
 from `/opt/alfa-cabelos/src/deploy/vps`. Database commands run from a checkout of the release SHA
-on the operator workstation, with the production `DIRECT_URL` only in that shell.
+on the operator workstation, loading production credentials per command with `--env-file` from the
+isolated secrets file (`docs/runbooks/environment-safety.md`, section 2); never from a `.env` in a checkout.
 
 1. **GO recorded** (who, when, release SHA, domain).
 2. **Backup** of the same day, encrypted and restore-tested (`deploy/vps/README.md`, "Backup and restore").
