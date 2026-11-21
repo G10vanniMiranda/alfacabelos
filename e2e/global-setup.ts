@@ -1,4 +1,6 @@
 import type { FullConfig } from "@playwright/test";
+import { PrismaClient } from "@prisma/client";
+import { assertDisposableConnection } from "../lib/safety/database-target";
 
 // The CI E2E run uses the dev server, which compiles each route on its first request. On a busy
 // runner that first compile can exceed a test's 30 s budget (WebKit page loads timed out). Compile
@@ -11,6 +13,15 @@ const ROUTES = [
 ];
 
 export default async function globalSetup(config: FullConfig) {
+  // The specs create and delete fixtures directly in the database: refuse anything but a disposable
+  // local database before the first test, so a suite pointed at production or homologation never runs.
+  const prisma = new PrismaClient();
+  try {
+    await assertDisposableConnection(prisma);
+  } finally {
+    await prisma.$disconnect();
+  }
+
   const baseURL = config.projects[0]?.use.baseURL;
   if (!baseURL) return;
   for (const route of ROUTES) {

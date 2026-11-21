@@ -14,10 +14,10 @@ import {
   sealDeliveryPayload,
 } from "../lib/auth/password-recovery-crypto";
 import { deliverNotificationNow, redactExpiredSealedMessages } from "../lib/notifications/service";
+import { databaseTestsEnabled } from "../lib/safety/database-target";
 
 // Disposable local database only (same gate as the outbox integration suite).
-const databaseUrl = process.env.DATABASE_URL ?? "";
-const disposable = process.env.RUN_DATABASE_TESTS === "true" && /localhost|127\.0\.0\.1/.test(databaseUrl);
+const disposable = databaseTestsEnabled();
 const SECRET = "integration-only-recovery-secret-0123456789";
 process.env.PASSWORD_RESET_SECRET = SECRET;
 const keys = deriveRecoveryKeys(SECRET)!;

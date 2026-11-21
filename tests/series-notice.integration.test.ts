@@ -7,10 +7,10 @@ import { confirmBookingByToken } from "../lib/booking-service";
 import { deliverPendingBookingNotifications, processNotificationBatch } from "../lib/notifications/service";
 import { bookingAudienceFromKey } from "../lib/notifications/validity-policy";
 import { zonedDateTimeToUtcIso } from "../lib/utils";
+import { databaseTestsEnabled } from "../lib/safety/database-target";
 
 // Disposable local database and fake provider only; synthetic numbers (DDD 20 is unassigned).
-const databaseUrl = process.env.DATABASE_URL ?? "";
-const disposable = process.env.RUN_DATABASE_TESTS === "true" && /localhost|127\.0\.0\.1/.test(databaseUrl);
+const disposable = databaseTestsEnabled();
 const OWNER_E164 = "5520900000001";
 const CLIENT_E164 = "5520900000031";
 process.env.WHATSAPP_OWNER_PHONE = "(20) 90000-0001";

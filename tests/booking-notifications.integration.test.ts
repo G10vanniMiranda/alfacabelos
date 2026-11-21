@@ -8,10 +8,10 @@ import { deliverPendingBookingNotifications, processNotificationBatch } from "..
 import { bookingAudienceFromKey } from "../lib/notifications/validity-policy";
 import { prismaRepository } from "../lib/repositories/prisma";
 import { zonedDateTimeToUtcIso } from "../lib/utils";
+import { databaseTestsEnabled } from "../lib/safety/database-target";
 
 // Disposable local database only; synthetic numbers (DDD 20 is not assigned in Brazil).
-const databaseUrl = process.env.DATABASE_URL ?? "";
-const disposable = process.env.RUN_DATABASE_TESTS === "true" && /localhost|127\.0\.0\.1/.test(databaseUrl);
+const disposable = databaseTestsEnabled();
 const OWNER = "(20) 90000-0001";
 const CLIENT = "(20) 90000-0031";
 const OWNER_E164 = "5520900000001";

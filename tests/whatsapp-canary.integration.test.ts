@@ -8,10 +8,9 @@ import { authorizeWhatsAppSend, reserveCanarySlot } from "../lib/notifications/s
 import { readCanaryConfig, type CanaryConfig } from "../lib/notifications/canary-config";
 import { replayDeadNotification } from "../lib/notifications/replay";
 import type { WhatsAppSendResult } from "../lib/notifications/whatsapp-provider";
+import { databaseTestsEnabled } from "../lib/safety/database-target";
 
-const databaseUrl = process.env.DATABASE_URL ?? "";
-const disposable = process.env.RUN_DATABASE_TESTS === "true"
-  && (/localhost|127\.0\.0\.1/.test(databaseUrl) || /_ci(?:\?|$)/.test(databaseUrl));
+const disposable = databaseTestsEnabled();
 
 // Synthetic numbers only.
 const ALLOWED = "5569999990001";

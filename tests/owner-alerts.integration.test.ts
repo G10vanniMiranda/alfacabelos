@@ -5,10 +5,10 @@ import { prisma } from "../lib/prisma";
 import { cancelBookingSeries, createBookingSeriesAtomic, updateBookingSeriesOccurrences } from "../lib/booking-series-service";
 import { listOwnerAlerts } from "../lib/notifications/owner-alerts";
 import { zonedDateTimeToUtcIso } from "../lib/utils";
+import { databaseTestsEnabled } from "../lib/safety/database-target";
 
 // Disposable local database only; synthetic numbers (DDD 20 is not assigned in Brazil).
-const databaseUrl = process.env.DATABASE_URL ?? "";
-const disposable = process.env.RUN_DATABASE_TESTS === "true" && /localhost|127\.0\.0\.1/.test(databaseUrl);
+const disposable = databaseTestsEnabled();
 const CLIENT = "(20) 90000-0041";
 const TZ = "America/Porto_Velho";
 const slot = (localDate: string, time = "09:00") => zonedDateTimeToUtcIso(localDate, `${time}:00`, TZ);

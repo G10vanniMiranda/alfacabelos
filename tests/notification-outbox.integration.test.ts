@@ -29,10 +29,9 @@ import {
   createClientSession,
   findClientBySessionToken,
 } from "../lib/auth/client-store";
+import { databaseTestsEnabled } from "../lib/safety/database-target";
 
-const databaseUrl = process.env.DATABASE_URL ?? "";
-const disposable = process.env.RUN_DATABASE_TESTS === "true"
-  && (/localhost|127\.0\.0\.1/.test(databaseUrl) || /_ci(?:\?|$)/.test(databaseUrl));
+const disposable = databaseTestsEnabled();
 
 beforeEach(async () => {
   if (disposable) await prisma.notificationDelivery.deleteMany();

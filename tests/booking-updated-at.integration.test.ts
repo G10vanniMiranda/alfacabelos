@@ -3,10 +3,9 @@ import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 import { prisma } from "../lib/prisma";
 import { prismaRepository } from "../lib/repositories/prisma";
+import { databaseTestsEnabled } from "../lib/safety/database-target";
 
-const databaseUrl = process.env.DATABASE_URL ?? "";
-const disposable = process.env.RUN_DATABASE_TESTS === "true"
-  && (/localhost|127\.0\.0\.1/.test(databaseUrl) || /_ci(?:\?|$)/.test(databaseUrl));
+const disposable = databaseTestsEnabled();
 
 test("alterar pagamento avança Booking.updatedAt para o polling incremental", { skip: !disposable }, async () => {
   const runId = randomUUID();
