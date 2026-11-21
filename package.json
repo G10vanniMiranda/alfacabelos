@@ -54,6 +54,7 @@
   },
   "overrides": {
     "deepmerge-ts": "8.0.2",
+    "effect": "3.22.4",
     "postcss": "8.5.25",
     "sharp": "0.35.5",
     "minimatch@3.1.5": {
