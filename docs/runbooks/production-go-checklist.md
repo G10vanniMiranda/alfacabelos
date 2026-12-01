@@ -3,6 +3,11 @@
 Executes only after an explicit GO. Every step references `deploy/vps/README.md`. Production
 Supabase project: `fcjmntkcbenjpctjllvi`. Nothing here is automated; each step is checked by a person.
 
+> **2026-12-01 — launched on Vercel, not the VPS.** The domain `alfacabelos.com` (registrar Hostinger)
+> points to the Vercel project `alfacabelos`; `www.alfacabelos.com` is the canonical origin and the apex
+> redirects to it. The Vercel cron in `vercel.json` stays the **only** production worker. The VPS cutover
+> below is deferred: if it ever happens, remove the Vercel cron in the same release (section 3, step 8).
+
 ## 1. Preconditions
 
 - [ ] Release SHA has a green GitHub Actions run (audit, lint, typecheck, migrations, unit, integration, E2E, build).
