@@ -7,6 +7,10 @@ Supabase project: `fcjmntkcbenjpctjllvi`. Nothing here is automated; each step i
 > points to the Vercel project `alfacabelos`; `www.alfacabelos.com` is the canonical origin and the apex
 > redirects to it. The Vercel cron in `vercel.json` stays the **only** production worker. The VPS cutover
 > below is deferred: if it ever happens, remove the Vercel cron in the same release (section 3, step 8).
+> The Vercel team is on the **Hobby** plan, which allows only daily crons, so the worker runs once a day
+> (`0 9 * * *` UTC) and production keeps `WHATSAPP_ENABLED=false`. Before enabling WhatsApp, provide a
+> 5-minute scheduler (Vercel Pro, or the VPS scheduler calling `https://www.alfacabelos.com` with
+> `CRON_SECRET`) so reminders and retries are not held for a day.
 
 ## 1. Preconditions
 
