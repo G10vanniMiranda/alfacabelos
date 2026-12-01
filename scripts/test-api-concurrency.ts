@@ -4,12 +4,14 @@ import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { hashRateLimitIdentifier } from "@/lib/security";
 import { createClientSession } from "@/lib/auth/client-store";
+import { assertDisposableConnection } from "@/lib/safety/database-target";
 
 const baseUrl = (process.env.TEST_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
 const runId = randomUUID().slice(0, 8);
 const phone = `(69) 98${String(Date.now()).slice(-7)}`;
 
 async function main() {
+  await assertDisposableConnection(prisma);
   const barber = await prisma.barber.create({ data: { name: `API QA Barber ${runId}`, isActive: true } });
   const service = await prisma.service.create({ data: { name: `API QA Service ${runId}`, durationMinutes: 45, priceCents: 100, isActive: true } });
   const client = await prisma.client.create({ data: { name: `API Cliente ${runId}`, phone, phoneNormalized: phone.replace(/\D/g, ""), hasPassword: false, status: "PENDING", createdBy: "CLIENT" } });

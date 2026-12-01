@@ -1,11 +1,15 @@
 import { PrismaClient } from "@prisma/client";
 import { DEFAULT_BARBER_ID, DEFAULT_BARBER_NAME } from "../lib/constants/barber";
+import { assertDisposableConnection } from "../lib/safety/database-target";
 
 const prisma = new PrismaClient();
 
 async function main() {
+  // This seed wipes every table it touches: disposable local databases only, proven on the connection.
+  await assertDisposableConnection(prisma);
   await prisma.client.deleteMany();
   await prisma.booking.deleteMany();
+  await prisma.bookingSeries.deleteMany(); // references barbers; a reused database may still hold series
   await prisma.blockedSlot.deleteMany();
   await prisma.galleryImage.deleteMany();
   await prisma.barber.deleteMany();

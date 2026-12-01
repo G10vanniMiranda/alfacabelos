@@ -5,10 +5,9 @@ import { getEarningsData } from "../lib/booking-query-service";
 import { BUSINESS_CONFIG } from "../lib/config";
 import { prisma } from "../lib/prisma";
 import { getDayRangeIso, zonedDateTimeToUtcIso } from "../lib/utils";
+import { databaseTestsEnabled } from "../lib/safety/database-target";
 
-const databaseUrl = process.env.DATABASE_URL ?? "";
-const disposable = process.env.RUN_DATABASE_TESTS === "true"
-  && (/localhost|127\.0\.0\.1/.test(databaseUrl) || /_ci(?:\?|$)/.test(databaseUrl));
+const disposable = databaseTestsEnabled();
 
 test("ganhos diários agrupam pelo dia local do negócio, inclusive à noite", { skip: !disposable }, async () => {
   const runId = randomUUID();
